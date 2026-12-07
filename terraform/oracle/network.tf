@@ -70,12 +70,12 @@ resource "oci_core_security_list" "k3s_security_list" {
 
 # 5. La Subred Pública
 resource "oci_core_subnet" "k3s_public_subnet" {
-  compartment_id      = var.compartment_id
-  vcn_id              = oci_core_vcn.k3s_vcn.id
-  cidr_block          = "10.0.1.0/24"
-  display_name        = "k3s-public-subnet"
-  route_table_id      = oci_core_vcn.k3s_vcn.default_route_table_id
-  security_list_ids   = [oci_core_security_list.k3s_security_list.id]
-  dhcp_options_id     = oci_core_vcn.k3s_vcn.default_dhcp_options_id
-  dns_label           = "public"
+  compartment_id    = var.compartment_id
+  vcn_id            = oci_core_vcn.k3s_vcn.id
+  cidr_block        = "10.0.1.0/24"
+  display_name      = "k3s-public-subnet"
+  route_table_id    = oci_core_vcn.k3s_vcn.default_route_table_id
+  security_list_ids = [oci_core_security_list.k3s_security_list.id]
+  dhcp_options_id   = oci_core_vcn.k3s_vcn.default_dhcp_options_id
+  dns_label         = "public"
 }
